@@ -1,0 +1,135 @@
+{
+  "signal": {
+    "signal_type": "accident",
+    "location": "Faizabad interchange",
+    "coordinates": null,
+    "crisis_keywords": [
+      "collision",
+      "lanes blocked",
+      "traffic jam"
+    ],
+    "severity_hint": "high",
+    "language": "en",
+    "raw_text": "Massive collision at Faizabad interchange, all lanes blocked, speed 0 km/h.",
+    "source": "gemini",
+    "timestamp": "2026-05-17T08:26:30.457354Z"
+  },
+  "crisis": {
+    "crisis_detected": true,
+    "crisis_type": "accident",
+    "location": "Faizabad interchange",
+    "confidence": 0.6,
+    "severity": "high",
+    "impact_areas": [
+      "Faizabad interchange"
+    ],
+    "supporting_evidence": [
+      "A massive collision at Faizabad interchange has blocked all lanes and caused a traffic jam."
+    ],
+    "reasoning": "A single signal reporting a massive collision with 'lanes blocked' and 'traffic jam' at Faizabad interchange indicates an accident leading to a road blockage. Confidence is capped at 0.60 due to the lack of corroborating signals, as per detection rule 1. Severity is set to 'high' based on the 'high' severity hint and the 'massive collision' description.",
+    "source": "gemini (gemini-2.5-flash)",
+    "timestamp": "2026-05-17T08:26:35.510073Z"
+  },
+  "plan": {
+    "response_id": "R-b796ee57",
+    "priority_level": 1,
+    "actions": [
+      {
+        "action_id": "A-1",
+        "type": "traffic_reroute",
+        "description": "Deploy police units to Faizabad interchange to manage and reroute traffic around the accident site, diverting vehicles to alternative routes.",
+        "target_location": "Faizabad interchange",
+        "resources_needed": [
+          "police_units"
+        ],
+        "estimated_time_minutes": 60,
+        "priority": 1
+      },
+      {
+        "action_id": "A-2",
+        "type": "emergency_dispatch",
+        "description": "Dispatch two ambulances and two police units to the Faizabad interchange for immediate casualty assessment, medical aid, and scene control.",
+        "target_location": "Faizabad interchange",
+        "resources_needed": [
+          "ambulances",
+          "police_units"
+        ],
+        "estimated_time_minutes": 15,
+        "priority": 1
+      },
+      {
+        "action_id": "A-3",
+        "type": "public_alert",
+        "description": "Issue a public alert to all subscribers advising to avoid Faizabad interchange due to a major accident and suggest alternative routes.",
+        "target_location": "City-wide",
+        "resources_needed": [],
+        "estimated_time_minutes": 5,
+        "priority": 2
+      }
+    ],
+    "expected_outcomes": [
+      "Traffic flow will be redirected, reducing congestion at the interchange.",
+      "Casualties at the accident site will receive prompt medical attention.",
+      "The accident scene will be secured and managed effectively by emergency personnel.",
+      "Public awareness will prevent additional vehicles from entering the affected area."
+    ],
+    "escalation_threshold": "Casualties reported exceed 5 OR road clearance time exceeds 120 minutes",
+    "source": "gemini (gemini-2.5-flash)",
+    "timestamp": "2026-05-17T08:26:45.878973Z"
+  },
+  "simulation": {
+    "metrics": {
+      "congestion_before_pct": 87,
+      "congestion_after_pct": 34,
+      "response_time_before_min": 22,
+      "response_time_after_min": 15,
+      "vehicles_rerouted": 220,
+      "alerts_sent_count": 14892,
+      "tickets_created": 1,
+      "congestion_delta_pct": 53,
+      "response_time_delta_min": 7
+    },
+    "traffic_routes": {
+      "RTE-3B087C": {
+        "target": "Faizabad interchange",
+        "status": "ACTIVE"
+      }
+    },
+    "emergency_tickets": [
+      {
+        "ticket_id": "T-4D7B8A",
+        "resources": [
+          "ambulances",
+          "police_units"
+        ],
+        "target": "Faizabad interchange",
+        "status": "DISPATCHED",
+        "eta_minutes": 15
+      }
+    ],
+    "alerts_sent": [
+      {
+        "alert_id": "A-D9F053",
+        "channel": "SMS+push",
+        "recipients": 14892
+      }
+    ],
+    "map_overlays": [
+      {
+        "type": "reroute_polyline",
+        "color": "#28A745",
+        "target": "Faizabad interchange"
+      }
+    ],
+    "execution_log": [
+      "[2026-05-17T08:26:45.881653] Starting A-1 (traffic_reroute) priority 1",
+      "  -> Rerouted 220 vehicles at Faizabad interchange. Congestion dropped to 34%.",
+      "[2026-05-17T08:26:45.881653] Starting A-2 (emergency_dispatch) priority 1",
+      "  -> Dispatched resources ['ambulances', 'police_units'] to Faizabad interchange. ETA: 15 min.",
+      "[2026-05-17T08:26:45.881653] Starting A-3 (public_alert) priority 2",
+      "  -> Sent 14892 alerts via SMS+push.",
+      "[2026-05-17T08:26:45.881653] Simulation complete."
+    ]
+  },
+  "status": "success"
+}

@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.git
+.gitignore
+CIRO_Comprehensive_Audit_Report.pdf
+CIRO_Comprehensive_aaudit_report.pdf
+start_backend.bat
+run_workflow.py
+tests/
+scenarios/

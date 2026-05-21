@@ -1,0 +1,97 @@
+{
+  "signal": {
+    "signal_type": "medical",
+    "location": null,
+    "coordinates": null,
+    "crisis_keywords": [
+      "heatwave",
+      "heat strokes",
+      "high temperatures"
+    ],
+    "severity_hint": "high",
+    "language": "en",
+    "raw_text": "Temperatures expected to cross 45C today. Hospitals reporting heat strokes.",
+    "source": "gemini",
+    "timestamp": "2026-05-17T08:26:49.277641Z"
+  },
+  "crisis": {
+    "crisis_detected": true,
+    "crisis_type": "heatwave",
+    "location": null,
+    "confidence": 0.6,
+    "severity": "high",
+    "impact_areas": [],
+    "supporting_evidence": [
+      "Medical reports indicate temperatures are expected to exceed 45C and hospitals are reporting heat strokes."
+    ],
+    "reasoning": "A single medical signal indicates extreme high temperatures (over 45C) and reports of heat strokes, strongly suggesting a heatwave event. Confidence is capped at 0.60 due to the absence of corroborating signals as per rule 1.",
+    "source": "gemini (gemini-2.5-flash)",
+    "timestamp": "2026-05-17T08:26:54.607507Z"
+  },
+  "plan": {
+    "response_id": "R-8faa9760",
+    "priority_level": 4,
+    "actions": [
+      {
+        "action_id": "A-1",
+        "type": "public_alert",
+        "description": "Issue heatwave advisory to 15,000 subscribers. Advise indoor shelter 11 AM–4 PM.",
+        "target_location": "unknown location",
+        "resources_needed": [
+          "alert_subscribers"
+        ],
+        "estimated_time_minutes": 3,
+        "priority": 4
+      },
+      {
+        "action_id": "A-2",
+        "type": "resource_allocation",
+        "description": "Pre-position 2 ambulances at PIMS and Polyclinic for rapid heat-stroke response.",
+        "target_location": "unknown location",
+        "resources_needed": [
+          "ambulances"
+        ],
+        "estimated_time_minutes": 15,
+        "priority": 3
+      }
+    ],
+    "expected_outcomes": [
+      "Public awareness raised; heat-stroke incidents reduced.",
+      "Medical response capacity staged; response time under 8 minutes."
+    ],
+    "escalation_threshold": "Heat index exceeds 48 °C OR hospital admissions > 20 per hour.",
+    "source": "demo_fallback",
+    "timestamp": "2026-05-17T08:27:11.034646Z"
+  },
+  "simulation": {
+    "metrics": {
+      "congestion_before_pct": 87,
+      "congestion_after_pct": 87,
+      "response_time_before_min": 22,
+      "response_time_after_min": 22,
+      "vehicles_rerouted": 0,
+      "alerts_sent_count": 14892,
+      "tickets_created": 0,
+      "congestion_delta_pct": 0,
+      "response_time_delta_min": 0
+    },
+    "traffic_routes": {},
+    "emergency_tickets": [],
+    "alerts_sent": [
+      {
+        "alert_id": "A-F06B30",
+        "channel": "SMS+push",
+        "recipients": 14892
+      }
+    ],
+    "map_overlays": [],
+    "execution_log": [
+      "[2026-05-17T08:27:11.036671] Starting A-2 (resource_allocation) priority 3",
+      "  -> Allocated resources ['ambulances'] at unknown location.",
+      "[2026-05-17T08:27:11.036671] Starting A-1 (public_alert) priority 4",
+      "  -> Sent 14892 alerts via SMS+push.",
+      "[2026-05-17T08:27:11.036671] Simulation complete."
+    ]
+  },
+  "status": "success"
+}

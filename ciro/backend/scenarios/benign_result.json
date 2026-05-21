@@ -1,0 +1,28 @@
+{
+  "signal": {
+    "signal_type": "unknown",
+    "location": null,
+    "coordinates": null,
+    "crisis_keywords": [],
+    "severity_hint": "low",
+    "language": "en",
+    "raw_text": "Clear skies today in Islamabad, traffic moving smoothly.",
+    "source": "demo_fallback",
+    "timestamp": "2026-05-17T08:27:27.511819Z"
+  },
+  "crisis": {
+    "crisis_detected": false,
+    "crisis_type": "none",
+    "location": "Islamabad",
+    "confidence": 0.1,
+    "severity": "low",
+    "impact_areas": [
+      "Islamabad"
+    ],
+    "supporting_evidence": [],
+    "reasoning": "The single signal explicitly reports clear skies and smooth traffic in Islamabad, indicating no ongoing crisis. No corroborating evidence or crisis-related cues were found.",
+    "source": "gemini (gemini-2.5-flash)",
+    "timestamp": "2026-05-17T08:27:32.819211Z"
+  },
+  "status": "no_crisis"
+}

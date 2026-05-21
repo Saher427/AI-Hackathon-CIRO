@@ -1,0 +1,136 @@
+{
+  "signal": {
+    "signal_type": "flood",
+    "location": "G-10",
+    "coordinates": [
+      33.6844,
+      73.0479
+    ],
+    "crisis_keywords": [
+      "flooding",
+      "stuck cars"
+    ],
+    "severity_hint": "high",
+    "language": "ur",
+    "raw_text": "G-10 mein pani bhar gaya hai, gaariyan phans gayi hain",
+    "source": "gemini",
+    "timestamp": "2026-05-17T08:26:13.456161Z"
+  },
+  "crisis": {
+    "crisis_detected": true,
+    "crisis_type": "urban_flooding",
+    "location": "G-10",
+    "confidence": 0.6,
+    "severity": "high",
+    "impact_areas": [
+      "G-10"
+    ],
+    "supporting_evidence": [
+      "A signal from G-10 reports flooding with cars stuck due to water accumulation."
+    ],
+    "reasoning": "A single signal of type 'flood' with 'high' severity hint was received from G-10, explicitly mentioning 'flooding' and 'stuck cars'. Due to the lack of corroborating signals, confidence is capped at 0.60.",
+    "source": "gemini (gemini-2.5-flash)",
+    "timestamp": "2026-05-17T08:26:19.725574Z"
+  },
+  "plan": {
+    "response_id": "R-ef5decfe",
+    "priority_level": 1,
+    "actions": [
+      {
+        "action_id": "A-1",
+        "type": "traffic_reroute",
+        "description": "Reroute all incoming traffic away from G-10 and surrounding low-lying areas due to severe flooding.",
+        "target_location": "G-10",
+        "resources_needed": [
+          "police_units"
+        ],
+        "estimated_time_minutes": 30,
+        "priority": 1
+      },
+      {
+        "action_id": "A-2",
+        "type": "emergency_dispatch",
+        "description": "Dispatch 2 rescue boats and 2 ambulances to G-10 to assist stranded individuals and provide immediate medical care.",
+        "target_location": "G-10",
+        "resources_needed": [
+          "rescue_boats",
+          "ambulances"
+        ],
+        "estimated_time_minutes": 45,
+        "priority": 1
+      },
+      {
+        "action_id": "A-3",
+        "type": "public_alert",
+        "description": "Issue an urgent public alert to all 15,000 subscribers, advising them to avoid G-10, seek higher ground, and report emergencies.",
+        "target_location": "alert_subscribers",
+        "resources_needed": [],
+        "estimated_time_minutes": 10,
+        "priority": 2
+      }
+    ],
+    "expected_outcomes": [
+      "Traffic congestion will be mitigated, and vehicles will be prevented from entering flood-affected zones.",
+      "Stranded individuals will be safely rescued, and immediate medical assistance will be rendered to those in distress.",
+      "Public awareness of the flood situation will increase, promoting safer community responses and reducing further risk."
+    ],
+    "escalation_threshold": "Water level in G-10 exceeds 1.5 meters OR confirmed casualties exceed 3 individuals.",
+    "source": "gemini (gemini-2.5-flash)",
+    "timestamp": "2026-05-17T08:26:26.751846Z"
+  },
+  "simulation": {
+    "metrics": {
+      "congestion_before_pct": 87,
+      "congestion_after_pct": 34,
+      "response_time_before_min": 22,
+      "response_time_after_min": 45,
+      "vehicles_rerouted": 220,
+      "alerts_sent_count": 14892,
+      "tickets_created": 1,
+      "congestion_delta_pct": 53,
+      "response_time_delta_min": -23
+    },
+    "traffic_routes": {
+      "RTE-189DEB": {
+        "target": "G-10",
+        "status": "ACTIVE"
+      }
+    },
+    "emergency_tickets": [
+      {
+        "ticket_id": "T-901AE2",
+        "resources": [
+          "rescue_boats",
+          "ambulances"
+        ],
+        "target": "G-10",
+        "status": "DISPATCHED",
+        "eta_minutes": 45
+      }
+    ],
+    "alerts_sent": [
+      {
+        "alert_id": "A-666129",
+        "channel": "SMS+push",
+        "recipients": 14892
+      }
+    ],
+    "map_overlays": [
+      {
+        "type": "reroute_polyline",
+        "color": "#28A745",
+        "target": "G-10"
+      }
+    ],
+    "execution_log": [
+      "[2026-05-17T08:26:26.754674] Starting A-1 (traffic_reroute) priority 1",
+      "  -> Rerouted 220 vehicles at G-10. Congestion dropped to 34%.",
+      "[2026-05-17T08:26:26.754674] Starting A-2 (emergency_dispatch) priority 1",
+      "  -> Dispatched resources ['rescue_boats', 'ambulances'] to G-10. ETA: 45 min.",
+      "[2026-05-17T08:26:26.754674] Starting A-3 (public_alert) priority 2",
+      "  -> Sent 14892 alerts via SMS+push.",
+      "[2026-05-17T08:26:26.754674] Simulation complete."
+    ]
+  },
+  "status": "success"
+}
